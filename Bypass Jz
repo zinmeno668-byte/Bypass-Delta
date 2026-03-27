@@ -1,0 +1,79 @@
+local OrionLib = loadstring(game:HttpGet(('https://raw.githubusercontent.com/shlexware/Orion/main/source')))()
+
+-- Alterado para Bypass Jz aqui embaixo
+local Window = OrionLib:MakeWindow({
+    Name = "Bypass Jz | SUPREME", 
+    HidePremium = false, 
+    SaveConfig = true, 
+    ConfigFolder = "JzConfigs", 
+    IntroText = "SISTEMA JZ ATIVADO"
+})
+
+-- ABA DE SEGURANÇA E STEALTH
+local Tab1 = Window:MakeTab({Name = "Segurança (Stealth)", Icon = "rbxassetid://4483345998", PremiumOnly = false})
+
+Tab1:AddButton({
+	Name = "ESCONDER INTERFACE (Modo Pânico)",
+	Callback = function()
+        OrionLib:Destroy()
+        pcall(function()
+            for _, v in pairs(game:GetService("CoreGui"):GetChildren()) do
+                if v:IsA("ScreenGui") and (v.Name:lower():find("delta") or v.Name:lower():find("executor")) then
+                    v.Enabled = false
+                end
+            end
+        end)
+  	end    
+})
+
+Tab1:AddButton({
+	Name = "Bypass FPS (Desbloquear)",
+	Callback = function()
+        if setfpscap then setfpscap(999) end
+  	end    
+})
+
+-- ABA DE TRAPAÇAS
+local Tab2 = Window:MakeTab({Name = "Movimentação", Icon = "rbxassetid://4483327434", PremiumOnly = false})
+
+Tab2:AddToggle({
+	Name = "Noclip (Atravessar Paredes)",
+	Default = false,
+	Callback = function(Value)
+		_G.Noclip = Value
+        game:GetService("RunService").Stepped:Connect(function()
+            if _G.Noclip then
+                for _, v in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+                    if v:IsA("BasePart") then
+                        v.CanCollide = false
+                    end
+                end
+            end
+        end)
+	end    
+})
+
+Tab2:AddButton({
+	Name = "Ativar Pulo Infinito",
+	Callback = function()
+        game:GetService("UserInputService").JumpRequest:Connect(function()
+            game:GetService"Players".LocalPlayer.Character:FindFirstChildOfClass'Humanoid':ChangeState("Jumping")
+        end)
+  	end    
+})
+
+Tab2:AddSlider({
+	Name = "Velocidade",
+	Min = 16, Max = 500, Default = 16, Color = Color3.fromRGB(255,0,0),
+	Increment = 1, ValueName = "Speed",
+	Callback = function(Value)
+		game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+	end    
+})
+
+-- ABA DE INFOS
+local Tab3 = Window:MakeTab({Name = "Info", Icon = "rbxassetid://4483362458", PremiumOnly = false})
+Tab3:AddLabel("Criador: Jz")
+Tab3:AddLabel("Status: Bypass Jz v1.0")
+
+OrionLib:Init()
